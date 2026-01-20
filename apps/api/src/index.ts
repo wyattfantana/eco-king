@@ -15,6 +15,7 @@ import { invoicesRouter } from './routes/invoices.js';
 import { productsRouter } from './routes/products.js';
 import { adminRouter } from './routes/admin.js';
 import { authRouter } from './routes/auth.js';
+import { storefrontRouter } from './routes/storefront.js';
 import { logger, httpLogger } from './logger.js';
 
 // =========================================
@@ -192,6 +193,9 @@ app.get('/health', async (req, res) => {
 // =========================================
 // API ROUTES (all require authentication via requireAuth middleware)
 // =========================================
+
+// Public storefront routes (no auth required)
+app.use('/api/storefront', storefrontRouter);
 
 // Admin routes (obscure path for security, separate auth system)
 app.use('/system/control', adminRouter);

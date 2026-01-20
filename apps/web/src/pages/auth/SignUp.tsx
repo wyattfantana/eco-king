@@ -22,7 +22,7 @@ export function SignUp() {
         password,
       });
       // Redirect to dashboard after successful sign-up
-      navigate('/dashboard');
+      navigate('/app/dashboard');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to sign up');
     } finally {
@@ -36,7 +36,7 @@ export function SignUp() {
     try {
       await signUp.social({
         provider: 'google',
-        callbackURL: '/dashboard',
+        callbackURL: '/app/dashboard',
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to sign up with Google');
@@ -50,7 +50,7 @@ export function SignUp() {
     try {
       await signUp.social({
         provider: 'facebook',
-        callbackURL: '/dashboard',
+        callbackURL: '/app/dashboard',
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to sign up with Facebook');
@@ -66,7 +66,7 @@ export function SignUp() {
             Create your account
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
-            Get started with QuoteMaster today
+            Get started with Eco King today
           </p>
         </div>
 

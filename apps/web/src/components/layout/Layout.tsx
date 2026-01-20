@@ -6,13 +6,13 @@ export function Layout() {
       {/* Sidebar */}
       <aside className="w-64 bg-white border-r border-gray-200">
         <div className="p-6">
-          <h1 className="text-2xl font-bold text-brand-600">QuoteMaster</h1>
-          <p className="text-sm text-gray-500">Web Application</p>
+          <h1 className="text-2xl font-bold text-brand-600">Eco King</h1>
+          <p className="text-sm text-gray-500">Operations Console</p>
         </div>
 
         <nav className="px-4 space-y-1">
           <NavLink
-            to="/dashboard"
+            to="/app/dashboard"
             className={({ isActive }) =>
               `sidebar-link ${isActive ? 'sidebar-link-active' : ''}`
             }
@@ -24,7 +24,7 @@ export function Layout() {
           </NavLink>
 
           <NavLink
-            to="/clients"
+            to="/app/clients"
             className={({ isActive }) =>
               `sidebar-link ${isActive ? 'sidebar-link-active' : ''}`
             }
@@ -36,7 +36,7 @@ export function Layout() {
           </NavLink>
 
           <NavLink
-            to="/estimates"
+            to="/app/estimates"
             className={({ isActive }) =>
               `sidebar-link ${isActive ? 'sidebar-link-active' : ''}`
             }
@@ -48,7 +48,7 @@ export function Layout() {
           </NavLink>
 
           <NavLink
-            to="/invoices"
+            to="/app/invoices"
             className={({ isActive }) =>
               `sidebar-link ${isActive ? 'sidebar-link-active' : ''}`
             }
@@ -60,7 +60,7 @@ export function Layout() {
           </NavLink>
 
           <NavLink
-            to="/products"
+            to="/app/products"
             className={({ isActive }) =>
               `sidebar-link ${isActive ? 'sidebar-link-active' : ''}`
             }
@@ -72,7 +72,7 @@ export function Layout() {
           </NavLink>
 
           <NavLink
-            to="/settings"
+            to="/app/settings"
             className={({ isActive }) =>
               `sidebar-link ${isActive ? 'sidebar-link-active' : ''}`
             }

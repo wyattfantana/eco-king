@@ -8,6 +8,9 @@ import { InvoiceItem } from './entities/InvoiceItem.js';
 import { Product } from './entities/Product.js';
 import { Revenue } from './entities/Revenue.js';
 import { Settings } from './entities/Settings.js';
+import { Category } from './entities/Category.js';
+import { Brand } from './entities/Brand.js';
+import { StorefrontProduct } from './entities/StorefrontProduct.js';
 
 export const AppDataSource = new DataSource({
   type: 'postgres',
@@ -18,7 +21,7 @@ export const AppDataSource = new DataSource({
   database: process.env.POSTGRES_DB || 'quotemaster',
   synchronize: false, // Never use true in production!
   logging: process.env.NODE_ENV === 'development',
-  entities: [Client, Estimate, EstimateItem, Invoice, InvoiceItem, Product, Revenue, Settings],
+  entities: [Client, Estimate, EstimateItem, Invoice, InvoiceItem, Product, Revenue, Settings, Category, Brand, StorefrontProduct],
   migrations: ['src/migrations/*.ts'],
   subscribers: [],
   // Connection pool limits (Issue #13)

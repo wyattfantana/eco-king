@@ -1,14 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply bg-gray-50 text-gray-900;
+    @apply bg-eco-cream text-eco-ink;
+    font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif;
   }
 }
 
 @layer components {
+  .font-display {
+    font-family: 'Space Grotesk', 'IBM Plex Sans', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
   .btn {
     @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200;
     @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
@@ -41,5 +49,75 @@
 
   .sidebar-link-active {
     @apply bg-brand-100 text-brand-700 font-medium;
+  }
+
+  .eco-button {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-medium transition;
+  }
+
+  .eco-button-solid {
+    @apply bg-eco-ink text-eco-cream hover:bg-eco-olive;
+  }
+
+  .eco-button-outline {
+    @apply border border-eco-ink/20 text-eco-ink hover:border-eco-olive hover:text-eco-olive;
+  }
+
+  .eco-card {
+    @apply rounded-3xl border border-eco-olive/20 bg-eco-cream/90 p-6 shadow-[0_20px_50px_-30px_rgba(32,44,23,0.4)];
+  }
+
+  .eco-panel {
+    @apply rounded-3xl border border-white/10 bg-white/5 p-6;
+  }
+
+  .eco-stat {
+    @apply rounded-2xl border border-eco-olive/20 bg-eco-cream/80 p-4 text-center;
+  }
+
+  .eco-stat-dark {
+    @apply bg-eco-cream/70 text-left;
+  }
+
+  .eco-meter {
+    @apply flex items-center justify-between gap-4 text-sm text-eco-muted;
+  }
+
+  .eco-meter > div {
+    @apply h-2 w-32 rounded-full bg-eco-olive/20;
+  }
+
+  .eco-meter > div > div {
+    @apply h-2 rounded-full bg-eco-olive;
+  }
+
+  .eco-grid {
+    background-image: linear-gradient(
+        rgba(41, 61, 28, 0.08) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(41, 61, 28, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.35;
+  }
+
+  .eco-float {
+    animation: eco-float 12s ease-in-out infinite;
+  }
+}
+
+@keyframes eco-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-float {
+    animation: none;
   }
 }

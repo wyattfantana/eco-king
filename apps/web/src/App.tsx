@@ -13,6 +13,8 @@ import { SignUp } from './pages/auth/SignUp';
 import { SignIn } from './pages/auth/SignIn';
 import { AdminLogin } from './pages/admin/AdminLogin';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { StorefrontLayout } from './components/storefront';
+import { StorefrontHome, CategoryPage, ProductDetailPage, SearchResultsPage } from './pages/storefront';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -28,7 +30,17 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
-          {/* Public Routes */}
+          {/* Public Storefront */}
+          <Route element={<StorefrontLayout />}>
+            <Route path="/" element={<StorefrontHome />} />
+            <Route path="/products" element={<CategoryPage />} />
+            <Route path="/products/:slug" element={<ProductDetailPage />} />
+            <Route path="/category/:slug" element={<CategoryPage />} />
+            <Route path="/brand/:slug" element={<CategoryPage />} />
+            <Route path="/search" element={<SearchResultsPage />} />
+          </Route>
+
+          {/* Auth */}
           <Route path="/sign-up/*" element={<SignUp />} />
           <Route path="/sign-in/*" element={<SignIn />} />
 
@@ -36,16 +48,16 @@ function App() {
           <Route path="/system/control" element={<AdminLogin />} />
           <Route path="/system/dashboard" element={<AdminDashboard />} />
 
-          {/* Protected User Routes */}
+          {/* Protected User Routes (Admin/Business Portal) */}
           <Route
-            path="/"
+            path="/app"
             element={
               <ProtectedRoute>
                 <Layout />
               </ProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="/dashboard" replace />} />
+            <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="clients" element={<Clients />} />
             <Route path="estimates" element={<Estimates />} />

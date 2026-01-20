@@ -19,7 +19,15 @@ export default {
           700: '#0369a1',
           800: '#075985',
           900: '#0c4a6e',
-        }
+        },
+        eco: {
+          cream: '#f7f4ed',
+          ink: '#1f2b1a',
+          muted: '#5d6b55',
+          olive: '#6b8f3f',
+          amber: '#f1c06b',
+          lime: '#b8e1a0',
+        },
       }
     },
   },

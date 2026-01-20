@@ -20,7 +20,7 @@ export function SignIn() {
         password,
       });
       // Redirect to dashboard after successful sign-in
-      navigate('/dashboard');
+      navigate('/app/dashboard');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to sign in');
     } finally {
@@ -34,7 +34,7 @@ export function SignIn() {
     try {
       await signIn.social({
         provider: 'google',
-        callbackURL: '/dashboard',
+        callbackURL: '/app/dashboard',
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to sign in with Google');
@@ -48,7 +48,7 @@ export function SignIn() {
     try {
       await signIn.social({
         provider: 'facebook',
-        callbackURL: '/dashboard',
+        callbackURL: '/app/dashboard',
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to sign in with Facebook');
@@ -64,7 +64,7 @@ export function SignIn() {
             Sign in to your account
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
-            Welcome back to QuoteMaster
+            Welcome back to Eco King
           </p>
         </div>
 
